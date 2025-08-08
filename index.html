@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BounceX — Juego</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>
+        <div class="logo">BX</div>
+        <div>
+          <div style="font-size:14px;">BounceX by @brundindev</div>
+          <div style="font-size:11px;color:var(--muted);">Salta obstáculos — sobrevive el mayor tiempo posible</div>
+        </div>
+      </h1>
+      <div class="controls">
+        <div class="muted" id="bestText">Mejor: 0 s</div>
+        <button id="muteBtn" class="small secondary">🔊 Sonidos ON</button>
+        <button id="retryBtn" class="small">Reintentar</button>
+      </div>
+    </header>
+
+    <main class="game-wrap">
+      <canvas id="gameCanvas" width="1100" height="640" aria-label="Lienzo del juego BounceX"></canvas>
+
+      <div class="hud">
+        <div class="score" id="score">Puntuación: 0</div>
+        <div class="score" id="speed">Vel: 1.0x</div>
+      </div>
+
+      <div class="bottom-bar">
+        <button id="helpBtn" class="small secondary">Cómo jugar</button>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <div class="panel" id="startPanel">
+          <h2>BounceX</h2>
+          <p>Salta sobre los obstáculos. Cuanto más tiempo sobrevivas, mayor será tu puntuación. La velocidad aumenta con el tiempo.</p>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <button id="startBtn">Empezar</button>
+            <button id="startEasy" class="secondary">Modo Fácil</button>
+          </div>
+        </div>
+
+        <div class="panel" id="gameOverPanel" style="display:none">
+          <h2>¡Has chocado!</h2>
+          <p id="finalScore">Puntuación final: 0</p>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <button id="retryBtn2">Reintentar</button>
+            <button id="shareBtn" class="secondary">Copiar puntuación</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>Controles: Barra espaciadora / clic / toque para saltar. Hecho con HTML5 Canvas y WebAudio — @brundindev ©2025</footer>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
